@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dinamik Hava Durumu</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+
+    <div class="header-title">
+        <h1><i>Arda Gökay</i></h1>
+    </div>
+
+    <div class="container">
+        <div class="search-box">
+            <i class='bx bxs-map'></i>
+            <input type="text" class="search-input" placeholder="Şehir adı girin">
+            <button class="search-button">
+                <i class='bx bx-search'></i>
+            </button>
+        </div>
+
+        <div class="not-found">
+            <img src="images/404.png" alt="404 Not Found">
+            <p>Şehir bulunamadı! Lütfen tekrar deneyin.</p>
+        </div>
+
+        <div class="info-container">
+            <div class="weather-box">
+                <img src="" alt="" class="weather-icon">
+                <p class="temperature"></p>
+                <p class="description"></p>
+            </div>
+
+            <div class="weather-details">
+                <div class="humidity-box">
+                    <i class='bx bx-water'></i>
+                    <div class="text">
+                        <span class="humidity"></span>
+                        <p>Nem</p>
+                    </div>
+                </div>
+
+                <div class="wind-box">
+                    <i class='bx bx-wind'></i>
+                    <div class="text">
+                        <span class="wind-speed"></span>
+                        <p>Rüzgar Hızı</p>
+                    </div>
+                </div>
+
+                <div class="feels-like-box">
+                    <i class='bx bx-sun'></i>
+                    <div class="text">
+                        <span class="feels-like"></span>
+                        <p>Hissedilen</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="location"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

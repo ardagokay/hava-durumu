@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1b1b1b;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+#dynamic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    transition: all 1s ease;
+    background: linear-gradient(-45deg, #1f1c2c, #301934, #1f1c2c, #2b1c31);
+    background-size: 400% 400%;
+    animation: gradient-anim 15s ease infinite;
+}
+
+@keyframes gradient-anim {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Hava durumu arka plan sınıfları */
+#dynamic-bg.clear {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+}
+
+#dynamic-bg.clouds {
+    background: linear-gradient(135deg, #34495e, #7f8c8d);
+}
+#dynamic-bg.clouds-anim {
+    background: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+    animation: clouds-anim 20s linear infinite;
+}
+
+#dynamic-bg.rain {
+    background: linear-gradient(135deg, #1c2833, #34495e);
+}
+#dynamic-bg.rain-anim {
+    background: url('https://www.transparenttextures.com/patterns/clean-gray-paper.png');
+    animation: rain-anim 1s linear infinite;
+}
+
+#dynamic-bg.drizzle {
+    background: linear-gradient(135deg, #1c2833, #34495e);
+}
+#dynamic-bg.drizzle-anim {
+    background: url('https://www.transparenttextures.com/patterns/clean-gray-paper.png');
+    animation: rain-anim 1s linear infinite;
+}
+
+#dynamic-bg.thunderstorm {
+    background: linear-gradient(135deg, #151515, #2b2b2b);
+}
+
+#dynamic-bg.snow {
+    background-color: #ecf0f1;
+}
+#dynamic-bg.snow-anim {
+    background: url('https://www.transparenttextures.com/patterns/white-snow.png');
+    animation: snow-anim 10s linear infinite;
+}
+
+#dynamic-bg.mist, #dynamic-bg.haze, #dynamic-bg.fog {
+    background-color: #7f8c8d;
+}
+
+/* Animasyon keyframeleri */
+@keyframes rain-anim { from { background-position: 0 0; } to { background-position: 0 100vh; } }
+@keyframes snow-anim { 0% { background-position: 0 0; } 100% { background-position: 0 100vh; } }
+@keyframes clouds-anim { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+
+.header-title {
+    position: absolute;
+    top: 20px;
+    text-align: center;
+    width: 100%;
+    z-index: 1;
+}
+
+.header-title h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 80px;
+    color: #fff;
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 30px rgba(255, 255, 255, 0.4);
+    letter-spacing: 2px;
+}
+
+.container {
+    position: relative;
+    width: 500px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 28px;
+    color: #fff;
+    overflow: hidden;
+    transition: all 0.6s ease;
+    z-index: 2;
+}
+
+.container.active {
+    width: 700px;
+    height: 700px;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+}
+
+.search-box i {
+    font-size: 28px;
+    color: #fff;
+    margin-right: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    outline: none;
+    border-radius: 8px;
+    font-size: 18px;
+    color: #fff;
+    padding: 0 15px;
+}
+
+.search-box input::placeholder {
+    color: #fff;
+}
+
+.search-box button {
+    width: 50px;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 22px;
+    color: #fff;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.info-container {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    transform: translateY(-20px);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.info-container.visible {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.not-found {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    margin-top: 150px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.not-found.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.not-found img {
+    width: 80%;
+}
+
+.not-found p {
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 12px;
+}
+
+.weather-box {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.weather-box img {
+    width: 60%;
+    margin-top: 20px;
+}
+
+.weather-box .temperature {
+    position: relative;
+    font-size: 90px;
+    font-weight: 700;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.weather-box .temperature span {
+    position: absolute;
+    font-size: 24px;
+    margin-left: 4px;
+}
+
+.weather-box .description {
+    font-size: 30px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.weather-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 50px;
+}
+
+.weather-details .humidity-box,
+.weather-details .wind-box,
+.weather-details .feels-like-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+    text-align: center;
+}
+
+.weather-details i {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.weather-details .text {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.location {
+    font-size: 28px;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 50px;
+}
